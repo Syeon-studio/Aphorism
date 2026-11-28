@@ -14,16 +14,16 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_IMG = path.join(ROOT, "public", "sample");
 const OUT_JSON = path.join(ROOT, "data", "sample.json");
 
-// slug는 임시 로마자 표기. 작가 확인 후 수정
+// slug는 작가 확인 완료 (2026-11-28)
 const ARTISTS = [
-  ["김미내", "kim-minae", 12],
-  ["김태현", "kim-taehyun", 200],
-  ["맹욱재", "maeng-ukjae", 95],
-  ["박하영", "park-hayoung", 330],
+  ["김미내", "minae", 12],
+  ["김태현", "taehyun", 200],
+  ["맹욱재", "wookjae", 95],
+  ["박하영", "hayeong", 330],
   ["시언", "syeon", 265],
-  ["이민영", "lee-minyoung", 40],
-  ["이철영", "lee-cheolyoung", 160],
-  ["필독", "pildok", 300],
+  ["이민영", "minyoung", 40],
+  ["이철영", "chuly", 160],
+  ["필독", "feeldog", 300],
 ];
 
 // 작품 비율 [가로, 세로] — 메이슨리 확인용으로 다양하게
