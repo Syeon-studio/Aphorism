@@ -129,7 +129,7 @@ function newToken() {
 
 function checkSlug(slug: string) {
   if (!SLUG_FORMAT.test(slug) || slug.length > 60) {
-    throw new EditError(422, "주소는 영문 소문자·숫자·하이픈(-)만 쓸 수 있습니다. 예: kim-minae");
+    throw new EditError(422, "주소는 영문 소문자·숫자·하이픈(-)만 쓸 수 있습니다. 예: minae");
   }
 }
 

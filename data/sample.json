@@ -3,11 +3,11 @@
   "intro_text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute irure dolor in reprehenderit in voluptate velit esse cillum do.",
   "artists": [
     {
-      "slug": "kim-minae",
+      "slug": "minae",
       "sort_order": 1,
       "name": "김미내",
-      "profile_image": "/sample/kim-minae/profile.webp",
-      "portrait_image": "/sample/kim-minae/portrait.webp",
+      "profile_image": "/sample/minae/profile.webp",
+      "portrait_image": "/sample/minae/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -57,8 +57,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/kim-minae/w1_full.webp",
-          "image_thumb": "/sample/kim-minae/w1_thumb.webp",
+          "image_full": "/sample/minae/w1_full.webp",
+          "image_thumb": "/sample/minae/w1_thumb.webp",
           "width": 1280,
           "height": 1600,
           "title": "무제",
@@ -71,8 +71,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/kim-minae/w2_full.webp",
-          "image_thumb": "/sample/kim-minae/w2_thumb.webp",
+          "image_full": "/sample/minae/w2_full.webp",
+          "image_thumb": "/sample/minae/w2_thumb.webp",
           "width": 1600,
           "height": 1067,
           "title": "과잉의 밤",
@@ -85,8 +85,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/kim-minae/w3_full.webp",
-          "image_thumb": "/sample/kim-minae/w3_thumb.webp",
+          "image_full": "/sample/minae/w3_full.webp",
+          "image_thumb": "/sample/minae/w3_thumb.webp",
           "width": 1600,
           "height": 1600,
           "title": "흘러넘치는 오후",
@@ -99,8 +99,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/kim-minae/w4_full.webp",
-          "image_thumb": "/sample/kim-minae/w4_thumb.webp",
+          "image_full": "/sample/minae/w4_full.webp",
+          "image_thumb": "/sample/minae/w4_thumb.webp",
           "width": 1067,
           "height": 1600,
           "title": "잔향",
@@ -114,11 +114,11 @@
       ]
     },
     {
-      "slug": "kim-taehyun",
+      "slug": "taehyun",
       "sort_order": 2,
       "name": "김태현",
-      "profile_image": "/sample/kim-taehyun/profile.webp",
-      "portrait_image": "/sample/kim-taehyun/portrait.webp",
+      "profile_image": "/sample/taehyun/profile.webp",
+      "portrait_image": "/sample/taehyun/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -168,8 +168,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/kim-taehyun/w1_full.webp",
-          "image_thumb": "/sample/kim-taehyun/w1_thumb.webp",
+          "image_full": "/sample/taehyun/w1_full.webp",
+          "image_thumb": "/sample/taehyun/w1_thumb.webp",
           "width": 1067,
           "height": 1600,
           "title": "포화 상태",
@@ -182,8 +182,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/kim-taehyun/w2_full.webp",
-          "image_thumb": "/sample/kim-taehyun/w2_thumb.webp",
+          "image_full": "/sample/taehyun/w2_full.webp",
+          "image_thumb": "/sample/taehyun/w2_thumb.webp",
           "width": 1600,
           "height": 900,
           "title": "고요의 무게",
@@ -196,8 +196,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/kim-taehyun/w3_full.webp",
-          "image_thumb": "/sample/kim-taehyun/w3_thumb.webp",
+          "image_full": "/sample/taehyun/w3_full.webp",
+          "image_thumb": "/sample/taehyun/w3_thumb.webp",
           "width": 1200,
           "height": 1600,
           "title": "번짐",
@@ -210,8 +210,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/kim-taehyun/w4_full.webp",
-          "image_thumb": "/sample/kim-taehyun/w4_thumb.webp",
+          "image_full": "/sample/taehyun/w4_full.webp",
+          "image_thumb": "/sample/taehyun/w4_thumb.webp",
           "width": 1600,
           "height": 1280,
           "title": "얇은 막",
@@ -225,11 +225,11 @@
       ]
     },
     {
-      "slug": "maeng-ukjae",
+      "slug": "wookjae",
       "sort_order": 3,
       "name": "맹욱재",
-      "profile_image": "/sample/maeng-ukjae/profile.webp",
-      "portrait_image": "/sample/maeng-ukjae/portrait.webp",
+      "profile_image": "/sample/wookjae/profile.webp",
+      "portrait_image": "/sample/wookjae/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -279,8 +279,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/maeng-ukjae/w1_full.webp",
-          "image_thumb": "/sample/maeng-ukjae/w1_thumb.webp",
+          "image_full": "/sample/wookjae/w1_full.webp",
+          "image_thumb": "/sample/wookjae/w1_thumb.webp",
           "width": 1600,
           "height": 1280,
           "title": "소음의 지도",
@@ -293,8 +293,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/maeng-ukjae/w2_full.webp",
-          "image_thumb": "/sample/maeng-ukjae/w2_thumb.webp",
+          "image_full": "/sample/wookjae/w2_full.webp",
+          "image_thumb": "/sample/wookjae/w2_thumb.webp",
           "width": 900,
           "height": 1600,
           "title": "쌓이는 것들",
@@ -307,8 +307,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/maeng-ukjae/w3_full.webp",
-          "image_thumb": "/sample/maeng-ukjae/w3_thumb.webp",
+          "image_full": "/sample/wookjae/w3_full.webp",
+          "image_thumb": "/sample/wookjae/w3_thumb.webp",
           "width": 1280,
           "height": 1600,
           "title": "열기",
@@ -321,8 +321,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/maeng-ukjae/w4_full.webp",
-          "image_thumb": "/sample/maeng-ukjae/w4_thumb.webp",
+          "image_full": "/sample/wookjae/w4_full.webp",
+          "image_thumb": "/sample/wookjae/w4_thumb.webp",
           "width": 1600,
           "height": 1067,
           "title": "남겨진 온도",
@@ -336,11 +336,11 @@
       ]
     },
     {
-      "slug": "park-hayoung",
+      "slug": "hayeong",
       "sort_order": 4,
       "name": "박하영",
-      "profile_image": "/sample/park-hayoung/profile.webp",
-      "portrait_image": "/sample/park-hayoung/portrait.webp",
+      "profile_image": "/sample/hayeong/profile.webp",
+      "portrait_image": "/sample/hayeong/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -390,8 +390,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/park-hayoung/w1_full.webp",
-          "image_thumb": "/sample/park-hayoung/w1_thumb.webp",
+          "image_full": "/sample/hayeong/w1_full.webp",
+          "image_thumb": "/sample/hayeong/w1_thumb.webp",
           "width": 1600,
           "height": 1067,
           "title": "무제",
@@ -404,8 +404,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/park-hayoung/w2_full.webp",
-          "image_thumb": "/sample/park-hayoung/w2_thumb.webp",
+          "image_full": "/sample/hayeong/w2_full.webp",
+          "image_thumb": "/sample/hayeong/w2_thumb.webp",
           "width": 1600,
           "height": 1600,
           "title": "과잉의 밤",
@@ -418,8 +418,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/park-hayoung/w3_full.webp",
-          "image_thumb": "/sample/park-hayoung/w3_thumb.webp",
+          "image_full": "/sample/hayeong/w3_full.webp",
+          "image_thumb": "/sample/hayeong/w3_thumb.webp",
           "width": 1067,
           "height": 1600,
           "title": "흘러넘치는 오후",
@@ -432,8 +432,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/park-hayoung/w4_full.webp",
-          "image_thumb": "/sample/park-hayoung/w4_thumb.webp",
+          "image_full": "/sample/hayeong/w4_full.webp",
+          "image_thumb": "/sample/hayeong/w4_thumb.webp",
           "width": 1600,
           "height": 900,
           "title": "잔향",
@@ -558,11 +558,11 @@
       ]
     },
     {
-      "slug": "lee-minyoung",
+      "slug": "minyoung",
       "sort_order": 6,
       "name": "이민영",
-      "profile_image": "/sample/lee-minyoung/profile.webp",
-      "portrait_image": "/sample/lee-minyoung/portrait.webp",
+      "profile_image": "/sample/minyoung/profile.webp",
+      "portrait_image": "/sample/minyoung/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -612,8 +612,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/lee-minyoung/w1_full.webp",
-          "image_thumb": "/sample/lee-minyoung/w1_thumb.webp",
+          "image_full": "/sample/minyoung/w1_full.webp",
+          "image_thumb": "/sample/minyoung/w1_thumb.webp",
           "width": 900,
           "height": 1600,
           "title": "소음의 지도",
@@ -626,8 +626,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/lee-minyoung/w2_full.webp",
-          "image_thumb": "/sample/lee-minyoung/w2_thumb.webp",
+          "image_full": "/sample/minyoung/w2_full.webp",
+          "image_thumb": "/sample/minyoung/w2_thumb.webp",
           "width": 1280,
           "height": 1600,
           "title": "쌓이는 것들",
@@ -640,8 +640,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/lee-minyoung/w3_full.webp",
-          "image_thumb": "/sample/lee-minyoung/w3_thumb.webp",
+          "image_full": "/sample/minyoung/w3_full.webp",
+          "image_thumb": "/sample/minyoung/w3_thumb.webp",
           "width": 1600,
           "height": 1067,
           "title": "열기",
@@ -654,8 +654,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/lee-minyoung/w4_full.webp",
-          "image_thumb": "/sample/lee-minyoung/w4_thumb.webp",
+          "image_full": "/sample/minyoung/w4_full.webp",
+          "image_thumb": "/sample/minyoung/w4_thumb.webp",
           "width": 1600,
           "height": 1600,
           "title": "남겨진 온도",
@@ -669,11 +669,11 @@
       ]
     },
     {
-      "slug": "lee-cheolyoung",
+      "slug": "chuly",
       "sort_order": 7,
       "name": "이철영",
-      "profile_image": "/sample/lee-cheolyoung/profile.webp",
-      "portrait_image": "/sample/lee-cheolyoung/portrait.webp",
+      "profile_image": "/sample/chuly/profile.webp",
+      "portrait_image": "/sample/chuly/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -723,8 +723,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/lee-cheolyoung/w1_full.webp",
-          "image_thumb": "/sample/lee-cheolyoung/w1_thumb.webp",
+          "image_full": "/sample/chuly/w1_full.webp",
+          "image_thumb": "/sample/chuly/w1_thumb.webp",
           "width": 1600,
           "height": 1600,
           "title": "무제",
@@ -737,8 +737,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/lee-cheolyoung/w2_full.webp",
-          "image_thumb": "/sample/lee-cheolyoung/w2_thumb.webp",
+          "image_full": "/sample/chuly/w2_full.webp",
+          "image_thumb": "/sample/chuly/w2_thumb.webp",
           "width": 1067,
           "height": 1600,
           "title": "과잉의 밤",
@@ -751,8 +751,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/lee-cheolyoung/w3_full.webp",
-          "image_thumb": "/sample/lee-cheolyoung/w3_thumb.webp",
+          "image_full": "/sample/chuly/w3_full.webp",
+          "image_thumb": "/sample/chuly/w3_thumb.webp",
           "width": 1600,
           "height": 900,
           "title": "흘러넘치는 오후",
@@ -765,8 +765,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/lee-cheolyoung/w4_full.webp",
-          "image_thumb": "/sample/lee-cheolyoung/w4_thumb.webp",
+          "image_full": "/sample/chuly/w4_full.webp",
+          "image_thumb": "/sample/chuly/w4_thumb.webp",
           "width": 1200,
           "height": 1600,
           "title": "잔향",
@@ -780,11 +780,11 @@
       ]
     },
     {
-      "slug": "pildok",
+      "slug": "feeldog",
       "sort_order": 8,
       "name": "필독",
-      "profile_image": "/sample/pildok/profile.webp",
-      "portrait_image": "/sample/pildok/portrait.webp",
+      "profile_image": "/sample/feeldog/profile.webp",
+      "portrait_image": "/sample/feeldog/portrait.webp",
       "bio": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliq.",
       "education": [
         {
@@ -834,8 +834,8 @@
       "works": [
         {
           "id": "w1",
-          "image_full": "/sample/pildok/w1_full.webp",
-          "image_thumb": "/sample/pildok/w1_thumb.webp",
+          "image_full": "/sample/feeldog/w1_full.webp",
+          "image_thumb": "/sample/feeldog/w1_thumb.webp",
           "width": 1200,
           "height": 1600,
           "title": "포화 상태",
@@ -848,8 +848,8 @@
         },
         {
           "id": "w2",
-          "image_full": "/sample/pildok/w2_full.webp",
-          "image_thumb": "/sample/pildok/w2_thumb.webp",
+          "image_full": "/sample/feeldog/w2_full.webp",
+          "image_thumb": "/sample/feeldog/w2_thumb.webp",
           "width": 1600,
           "height": 1280,
           "title": "고요의 무게",
@@ -862,8 +862,8 @@
         },
         {
           "id": "w3",
-          "image_full": "/sample/pildok/w3_full.webp",
-          "image_thumb": "/sample/pildok/w3_thumb.webp",
+          "image_full": "/sample/feeldog/w3_full.webp",
+          "image_thumb": "/sample/feeldog/w3_thumb.webp",
           "width": 900,
           "height": 1600,
           "title": "번짐",
@@ -876,8 +876,8 @@
         },
         {
           "id": "w4",
-          "image_full": "/sample/pildok/w4_full.webp",
-          "image_thumb": "/sample/pildok/w4_thumb.webp",
+          "image_full": "/sample/feeldog/w4_full.webp",
+          "image_thumb": "/sample/feeldog/w4_thumb.webp",
           "width": 1280,
           "height": 1600,
           "title": "얇은 막",

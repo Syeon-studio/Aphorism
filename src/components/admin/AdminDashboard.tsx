@@ -320,7 +320,7 @@ function AddArtist({ disabled, call }: { disabled: boolean; call: Call }) {
             className={input}
             value={slug}
             onChange={(e) => setSlug(e.target.value.toLowerCase())}
-            placeholder="kim-minae"
+            placeholder="minae"
             maxLength={60}
             required
             aria-invalid={slug !== "" && !slugOk}
