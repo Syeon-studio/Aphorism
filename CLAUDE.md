@@ -57,7 +57,7 @@ public/sample/              더미 이미지 (seed 데이터가 참조. 실제 �
 
 ## 개발 단계 (기획서 6장)
 
-1. 공개 사이트 — `data/sample.json`(작가 8명 실명 + 더미 소개·작품 4점)으로 메인·상세·라이트박스. 포스터는 임시 SVG  ✅ 완료 (작가 slug 확정: minae, taehyun, wookjae, hayeong, syeon, minyoung, chuly, feeldog)
+1. 공개 사이트 — `data/sample.json`(작가 8명 실명 + 더미 소개·작품 4점)으로 메인·상세·라이트박스. 포스터는 임시 SVG  ✅ 완료 (작가 slug 확정: minae, taehyun, wookjae, hayeong, kiel, minyoung, chuly, feeldog)
 2. DB 연결 — Supabase 테이블(settings, artists)·Storage, 공개 사이트가 published 읽기  ✅ 완료 (https://aphorism-tan.vercel.app)
 3. 작가 편집 화면 `/edit/[token]` — 정보·작품 입력, 순서 변경, 이미지 업로드, 임시저장·완료  ✅ 완료
 4. 관리자 화면 `/admin/[admin_token]` — 작가 추가·토큰, 전시 정보, 마감 일시, 미공개 변경, 백업 복구  ✅ 완료
