@@ -20,7 +20,8 @@ const ARTISTS = [
   ["김태현", "taehyun", 200],
   ["맹욱재", "wookjae", 95],
   ["박하영", "hayeong", 330],
-  ["시언", "syeon", 265],
+  // 이미지 폴더는 이전 slug 유지: 이미 DB에 저장된 /sample/syeon/ 경로가 깨지지 않게
+  ["시언", "kiel", 265, "syeon"],
   ["이민영", "minyoung", 40],
   ["이철영", "chuly", 160],
   ["필독", "feeldog", 300],
@@ -111,8 +112,8 @@ async function main() {
   await fs.rm(OUT_IMG, { recursive: true, force: true });
   const artists = [];
 
-  for (const [i, [name, slug, hue]] of ARTISTS.entries()) {
-    const dir = path.join(OUT_IMG, slug);
+  for (const [i, [name, slug, hue, imgDir = slug]] of ARTISTS.entries()) {
+    const dir = path.join(OUT_IMG, imgDir);
     await fs.mkdir(dir, { recursive: true });
 
     // 대표 사진 (4:5)
@@ -140,8 +141,8 @@ async function main() {
       const t = (i * 4 + j) % TITLES.length;
       works.push({
         id,
-        image_full: `/sample/${slug}/${id}_full.webp`,
-        image_thumb: `/sample/${slug}/${id}_thumb.webp`,
+        image_full: `/sample/${imgDir}/${id}_full.webp`,
+        image_thumb: `/sample/${imgDir}/${id}_thumb.webp`,
         width: w,
         height: h,
         title: TITLES[t],
@@ -159,8 +160,8 @@ async function main() {
       slug,
       sort_order: i + 1,
       name,
-      profile_image: `/sample/${slug}/profile.webp`,
-      portrait_image: `/sample/${slug}/portrait.webp`,
+      profile_image: `/sample/${imgDir}/profile.webp`,
+      portrait_image: `/sample/${imgDir}/portrait.webp`,
       bio: BIO,
       education: EDU,
       exhibitions: EXH,
