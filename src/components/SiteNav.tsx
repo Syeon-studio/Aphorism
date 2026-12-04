@@ -9,7 +9,7 @@ type NavArtist = { slug: string; name: string };
  * 공개 사이트 메뉴: Home / 전시 서문 / 참여작가(+작가명) / Contact
  * - 넓은 화면(데스크톱·태블릿 가로, `wide:`): 상단 고정 바. 참여작가에 마우스·포커스를 두면 작가명 목록
  * - 좁은 화면(모바일·태블릿 세로): 오른쪽 위 햄버거 버튼 → 전체 화면 메뉴
- * hero: 메인 첫 화면(포스터) 위에서는 투명 배경·밝은 글자, 스크롤하면 흰 배경
+ * hero: 메인 첫 화면(포스터) 위에서는 투명 배경·포스터 글자색(남색), 스크롤하면 흰 배경
  */
 export default function SiteNav({ artists, hero = false }: { artists: NavArtist[]; hero?: boolean }) {
   const [overHero, setOverHero] = useState(hero);
@@ -51,18 +51,22 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
     { href: "/#contact", label: "Contact" },
   ];
 
-  const light = overHero; // 포스터 위: 밝은 글자
+  const light = overHero; // 포스터 위: 투명 배경, 포스터 글자색
 
   return (
     <>
       {/* 넓은 화면: 상단 바 */}
       <header
         className={`fixed inset-x-0 top-0 z-40 hidden h-14 transition-colors duration-300 wide:block ${
-          light ? "bg-transparent text-[#f5f2ec]" : "border-b border-black/10 bg-white/90 text-black backdrop-blur"
+          light ? "bg-transparent text-[#0a1a96]" : "border-b border-black/10 bg-white/90 text-black backdrop-blur"
         }`}
       >
-        <nav aria-label="사이트 메뉴" className="mx-auto flex h-full max-w-6xl items-center justify-between px-8">
-          <Link href="/#top" className="font-bold tracking-tight">
+        <nav
+          aria-label="사이트 메뉴"
+          className={`mx-auto flex h-full max-w-6xl items-center px-8 ${light ? "justify-center" : "justify-between"}`}
+        >
+          {/* 포스터 위: 네 모서리에 포스터 글자가 있어 메뉴만 가운데에 둔다 */}
+          <Link href="/#top" className={`font-bold tracking-tight ${light ? "hidden" : ""}`}>
             Overload
           </Link>
           <ul className="flex items-center gap-8 text-sm font-bold">
@@ -104,8 +108,9 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
         aria-label="메뉴 열기"
         aria-expanded={open}
         aria-controls="site-menu"
-        className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-[calc(0.75rem+env(safe-area-inset-right))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors wide:hidden ${
-          light ? "bg-white/10 text-[#f5f2ec] backdrop-blur" : "bg-white/90 text-black shadow-md backdrop-blur"
+        className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors wide:hidden ${
+          // 포스터 위: 오른쪽 위 모서리 글자와 겹치지 않게 가운데 위
+          light ? "left-1/2 -translate-x-1/2 bg-white/40 text-[#0a1a96] backdrop-blur" : "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/90 text-black shadow-md backdrop-blur"
         }`}
       >
         <span className="h-0.5 w-5 rounded bg-current" />

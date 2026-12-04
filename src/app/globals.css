@@ -45,31 +45,26 @@ body {
   }
 }
 
-/* ---------- 포스터 (임시 디자인) ---------- */
+/* ---------- 포스터 (v2-64, components/Poster) ---------- */
 .poster {
-  --poster-bg: #101010;
-  --poster-line: #e8e4dc;
-  --poster-accent: #ff5a36;
-  --poster-fg: #f5f2ec;
+  --poster-bg: #faf1ec;
+  --poster-fg: #0a1a96;
   background: var(--poster-bg);
+  /* 모서리 글자 크기(cqw·cqh)와 세로/가로 배치 전환의 기준 = 첫 화면 크기 */
+  container: poster / size;
 }
 
-.poster-drift {
-  animation: poster-drift 14s ease-in-out infinite alternate;
+/* 세로 화면 = 9:16 기준 배치, 가로 화면 = 16:9 기준 배치 */
+.poster .poster-landscape {
+  display: none;
 }
-
-@keyframes poster-drift {
-  from { transform: translateY(-1.5%); }
-  to { transform: translateY(1.5%); }
-}
-
-.poster-scroll {
-  animation: poster-bob 2s ease-in-out infinite;
-}
-
-@keyframes poster-bob {
-  0%, 100% { translate: -50% 0; }
-  50% { translate: -50% 6px; }
+@container poster (orientation: landscape) {
+  .poster .poster-portrait {
+    display: none;
+  }
+  .poster .poster-landscape {
+    display: inline;
+  }
 }
 
 /*

@@ -13,6 +13,8 @@ The following are NOT covered by the MIT License below. All rights reserved.
   - Exhibition texts, poster design, logos, and other exhibition
     materials, including the files in data/ and public/: (c) 2026
     아포리즘 Aphorism, unless otherwise credited.
+  - Font files (e.g. src/components/Poster/fonts/): (c) each respective
+    type foundry, used under that foundry's license.
 
 No part of this content may be reproduced, distributed, modified,
 publicly displayed, or used to train, fine-tune, or evaluate machine
@@ -26,6 +28,7 @@ permission from the respective rights holder.
   - 작품·전시 전경 사진: 각 촬영자
   - 전시 서문 등 텍스트, 포스터 디자인, 로고 및 기타 전시 자료
     (data/, public/ 폴더의 파일 포함): 별도 표기가 없는 한 아포리즘 Aphorism
+  - 글꼴 파일(src/components/Poster/fonts/ 등): 각 글꼴 제작사, 해당 제작사 라이선스에 따름
 
 권리자의 사전 서면 허락 없이 위 자료를 복제·배포·수정·전시하거나,
 인공지능·머신러닝 시스템의 학습·미세조정·평가에 이용할 수 없습니다.
