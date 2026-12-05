@@ -80,13 +80,14 @@ export default function ArtistView({
           {education.length > 0 && (
             <section>
               <h2 className="mb-2 font-bold">학력</h2>
-              {/* 학위 · 학교 · 전공을 열로 정렬 (줄마다 같은 위치에서 시작) */}
-              <dl className="grid grid-cols-[auto_auto_1fr] gap-x-4 gap-y-1 opacity-80">
+              {/* 데스크톱: 학위 · 학교 · 전공을 열로 정렬 (학교 칸은 내용만큼, 최대 절반. auto면 가장 긴 학교명에 맞춰 넓어져 간격이 벌어짐).
+                  모바일·태블릿: 좁은 칸에서 전공이 잘게 줄바꿈되지 않게 전공을 학교 아래 줄에 둔다. */}
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 opacity-80 desktop:grid-cols-[auto_fit-content(50%)_1fr] desktop:gap-y-1">
                 {education.map((e, i) => (
                   <div key={i} className="contents">
                     <dt>{e.degree}</dt>
                     <dd>{e.school}</dd>
-                    <dd>{e.major}</dd>
+                    <dd className="col-start-2 mb-2 desktop:col-start-auto desktop:mb-0">{e.major}</dd>
                   </div>
                 ))}
               </dl>
