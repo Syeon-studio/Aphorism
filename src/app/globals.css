@@ -67,7 +67,32 @@ body {
 .poster .poster-landscape {
   display: none;
 }
+/* 스크롤 화살표: 아래쪽 모서리 글자 마지막 줄 기준선에 끝을 맞춤. 글자 크기 = 모서리 글자 크기 */
+.poster-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(5.0157cqh - 0.75rem);
+  translate: -50% 0;
+  padding: 0.75rem;
+  color: var(--poster-fg);
+  font-size: min(2.75cqw, 2.0625cqh);
+}
+.poster-arrow svg {
+  display: block;
+  width: 0.9em;
+  height: 2.4em;
+  animation: poster-bob 2s ease-in-out infinite;
+}
+@keyframes poster-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 0.3em; }
+}
+
 @container poster (aspect-ratio > 5/4) {
+  .poster-arrow {
+    bottom: calc(6.675cqh - 0.75rem);
+    font-size: min(4cqw, 3cqh);
+  }
   .poster .poster-portrait {
     display: none;
   }
