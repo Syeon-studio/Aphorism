@@ -54,11 +54,20 @@ body {
   container: poster / size;
 }
 
-/* 세로 화면 = 9:16 기준 배치, 가로 화면 = 16:9 기준 배치 */
+/*
+ * 포스터 배치 전환: 화면 비율이 5:4보다 넓으면 16:9 기준 배치(네 모서리 글자),
+ * 그 이하(세로 화면·정사각형에 가까운 화면)는 9:16 기준 배치(위쪽 글자를 왼쪽 위에 모음).
+ * 메뉴(SiteNav)도 같은 기준으로 바뀐다: poster-wide variant.
+ */
+@custom-variant poster-wide {
+  @media (aspect-ratio > 5/4) {
+    @slot;
+  }
+}
 .poster .poster-landscape {
   display: none;
 }
-@container poster (orientation: landscape) {
+@container poster (aspect-ratio > 5/4) {
   .poster .poster-portrait {
     display: none;
   }

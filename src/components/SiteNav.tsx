@@ -10,8 +10,8 @@ type NavArtist = { slug: string; name: string };
  * - 넓은 화면(데스크톱·태블릿 가로, `wide:`): 상단 고정 바. 참여작가에 마우스·포커스를 두면 작가명 목록
  * - 좁은 화면(모바일·태블릿 세로): 오른쪽 위 햄버거 버튼 → 전체 화면 메뉴
  * hero: 메인 첫 화면(포스터) 위
- *   - 가로 화면: 맨 위에서는 메뉴를 숨기고, 스크롤을 시작하면 포스터 배경색 바로 나타남
- *   - 세로 화면: 투명 배경·포스터 글자색(남색), 포스터를 지나면 기본 배경
+ *   - 가로 화면(5:4보다 넓음, poster-wide): 맨 위에서는 메뉴를 숨기고, 스크롤을 시작하면 포스터 배경색 바로 나타남
+ *   - 세로·정사각형에 가까운 화면: 투명 배경·포스터 글자색(남색), 포스터를 지나면 기본 배경
  * 바 배경색 = 포스터 배경색(#faf1ec)
  */
 export default function SiteNav({ artists, hero = false }: { artists: NavArtist[]; hero?: boolean }) {
@@ -60,7 +60,7 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
 
   const light = overHero; // 포스터 위(세로 화면): 투명 배경, 포스터 글자색
   // 가로 화면에서 포스터 맨 위: 메뉴 숨김 (보이지 않으니 키보드 포커스도 받지 않게 invisible)
-  const hideOnPoster = hero && atTop ? "landscape:invisible landscape:opacity-0 landscape:-translate-y-full" : "";
+  const hideOnPoster = hero && atTop ? "poster-wide:invisible poster-wide:opacity-0 poster-wide:-translate-y-full" : "";
 
   return (
     <>
@@ -68,16 +68,16 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
       <header
         className={`fixed inset-x-0 top-0 z-40 hidden h-14 transition-[background-color,color,opacity,translate,visibility] duration-300 wide:block ${hideOnPoster} ${
           light
-            ? "bg-transparent text-[#0a1a96] landscape:border-b landscape:border-black/10 landscape:bg-[#faf1ec]/95 landscape:text-black landscape:backdrop-blur"
+            ? "bg-transparent text-[#0a1a96] poster-wide:border-b poster-wide:border-black/10 poster-wide:bg-[#faf1ec]/95 poster-wide:text-black poster-wide:backdrop-blur"
             : "border-b border-black/10 bg-[#faf1ec]/95 text-black backdrop-blur"
         }`}
       >
         <nav
           aria-label="사이트 메뉴"
-          className={`mx-auto flex h-full max-w-6xl items-center px-8 ${light ? "justify-center landscape:justify-between" : "justify-between"}`}
+          className={`mx-auto flex h-full max-w-6xl items-center px-8 ${light ? "justify-center poster-wide:justify-between" : "justify-between"}`}
         >
           {/* 세로 화면 포스터 위: 모서리에 포스터 글자가 있어 메뉴만 가운데에 둔다 */}
-          <Link href="/#top" className={`font-bold tracking-tight ${light ? "hidden landscape:inline" : ""}`}>
+          <Link href="/#top" className={`font-bold tracking-tight ${light ? "hidden poster-wide:inline" : ""}`}>
             Overload
           </Link>
           <ul className="flex items-center gap-8 text-sm font-bold">
@@ -122,7 +122,7 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
         className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-[calc(0.75rem+env(safe-area-inset-right))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-[background-color,color,opacity,visibility] wide:hidden ${hideOnPoster} ${
           // 포스터 위(세로 화면): 포스터 글자가 왼쪽 위에 모여 있어 오른쪽 위 그대로, 반투명
           light
-            ? "bg-white/40 text-[#0a1a96] backdrop-blur landscape:bg-white/90 landscape:text-black landscape:shadow-md"
+            ? "bg-white/40 text-[#0a1a96] backdrop-blur poster-wide:bg-white/90 poster-wide:text-black poster-wide:shadow-md"
             : "bg-white/90 text-black shadow-md backdrop-blur"
         }`}
       >
