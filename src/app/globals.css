@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 /*
+ * 사이트 기본 글꼴: TT북엔드바탕 (눈누 웹폰트 CDN, 파일은 저장소에 두지 않음)
+ * 400 = Regular, 700 = SemiBold. 포스터 모서리 글자만 Noto Sans KR(포스터 디자인 그대로).
+ */
+@font-face {
+  font-family: "BookendBatang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-2@1.0/TTBookendBatangR.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BookendBatang";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2410-2@1.0/TTBookendBatangSB.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/*
  * 브레이크포인트 (기획서 1장): 모바일 < 768px, 태블릿 768–1199px, 데스크톱 ≥ 1200px
  * Tailwind 기본값(sm/md/lg/xl)은 지우고 tablet:, desktop: 두 개만 쓴다.
  */
@@ -18,7 +35,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+  --font-sans: "BookendBatang", var(--font-noto-sans-kr), serif;
 }
 
 @media (prefers-reduced-motion: no-preference) {

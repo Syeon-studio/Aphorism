@@ -285,7 +285,7 @@ export default function PosterArt({ label }: { label: string }) {
 
   return (
     <>
-    <svg ref={svgRef} className="poster-art absolute inset-0 block h-full w-full" role="img" aria-label={label}>
+    <svg ref={svgRef} className="poster-art absolute inset-0 block h-full w-full" role="img" aria-label={label} style={{ fontFamily: "var(--font-noto-sans-kr), sans-serif" }}>
       <defs>
         {/* 바탕 타원: 파랑 → 연보라 → 연노랑 → 연한 주황 → 연보라 → 파랑 */}
         <linearGradient id={`${ID}-base`} gradientUnits="userSpaceOnUse" x1="0" y1="115" x2="0" y2="1445">
@@ -406,10 +406,10 @@ export default function PosterArt({ label }: { label: string }) {
 
         {/* 제목 글자 */}
         <g fill="var(--poster-fg)" textAnchor="middle">
-          <text x="600" y="692" dx=".05em" fontSize="99" letterSpacing=".1em" style={{ fontFamily: "var(--font-poster-title), serif" }}>
+          <text x="600" y="692" dx=".05em" fontSize="99" letterSpacing=".1em" style={{ fontFamily: "BookendBatang, serif" }}>
             OVER ROAD
           </text>
-          <text x="600" y="768" dx=".14em" fontSize="40" letterSpacing=".28em" style={{ fontFamily: "var(--font-poster-title), serif" }}>
+          <text x="600" y="768" dx=".14em" fontSize="40" letterSpacing=".28em" style={{ fontFamily: "BookendBatang, serif" }}>
             감정의 풍경
           </text>
           <text x="600" y="812" dx=".248em" fontSize="19" letterSpacing=".496em">

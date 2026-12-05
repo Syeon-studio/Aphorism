@@ -12,7 +12,7 @@ type NavArtist = { slug: string; name: string };
  * hero: 메인 첫 화면(포스터) 위
  *   - 상단 바: 맨 위에서는 숨기고, 아래로 스크롤을 시작하면 나타남(화면 비율 상관없이)
  *   - 햄버거: 가로 화면(5:4보다 넓음, poster-wide)은 맨 위에서 숨김. 세로 화면은 반투명·포스터 글자색(남색)
- * 바 배경색 = 포스터 배경색(#faf1ec), 아래에 연한 그림자
+ * 바 배경색 = 포스터 배경색(#faf1ec), 글자색 = 포스터 글자색(#0a1a96), 아래에 흰 그림자
  */
 export default function SiteNav({ artists, hero = false }: { artists: NavArtist[]; hero?: boolean }) {
   const [overHero, setOverHero] = useState(hero);
@@ -67,14 +67,14 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
     <>
       {/* 넓은 화면: 상단 바 */}
       <header
-        className={`fixed inset-x-0 top-0 z-40 hidden h-14 bg-[#faf1ec]/95 text-black shadow-[0_2px_12px_rgb(0_0_0/0.06)] backdrop-blur transition-[opacity,translate,visibility] duration-300 wide:block ${hideBar}`}
+        className={`fixed inset-x-0 top-0 z-40 hidden h-14 bg-[#faf1ec]/95 text-[#0a1a96] shadow-[0_2px_12px_rgb(255_255_255/0.9)] backdrop-blur transition-[opacity,translate,visibility] duration-300 wide:block ${hideBar}`}
       >
         <nav
           aria-label="사이트 메뉴"
           className="mx-auto flex h-full max-w-6xl items-center justify-between px-8"
         >
           <Link href="/#top" className="font-bold tracking-tight">
-            Overload
+            Over Road : 감정의 풍경
           </Link>
           <ul className="flex items-center gap-8 text-sm font-bold">
             {links.map((l) =>
@@ -84,7 +84,7 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
                     {l.label}
                   </Link>
                   <div className="invisible absolute top-full right-1/2 w-72 translate-x-1/2 pt-1 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-black/10 bg-white p-4 text-xs font-normal text-black shadow-lg">
+                    <ul className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-black/10 bg-white p-4 text-xs font-normal text-[#0a1a96] shadow-lg">
                       {artists.map((a) => (
                         <li key={a.slug}>
                           <Link href={`/artists/${a.slug}`} className="block py-1 hover:underline">
