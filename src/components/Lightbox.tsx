@@ -68,7 +68,12 @@ export default function Lightbox({
     }
   };
 
+  // 스와이프: 사진·설명 어디서든 좌우로 밀면 이동 (두 손가락 확대 중에는 무시)
   const onTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length > 1) {
+      touchStart.current = null;
+      return;
+    }
     const t = e.touches[0];
     touchStart.current = { x: t.clientX, y: t.clientY };
   };
@@ -114,12 +119,14 @@ export default function Lightbox({
       {work && (
         <div
           data-scroll
-          className="flex min-h-full flex-col overflow-y-auto wide:h-full wide:flex-row wide:overflow-hidden"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={() => (touchStart.current = null)}
+          // 가로 움직임은 브라우저가 가져가지 않게(세로 스크롤·두 손가락 확대는 그대로) → 스와이프가 touchcancel로 끊기지 않음
+          className="flex min-h-full touch-pan-y touch-pinch-zoom flex-col overflow-y-auto wide:h-full wide:flex-row wide:overflow-hidden"
         >
           {/* 사진 영역 */}
           <div
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
             className="flex justify-center px-4 pt-[calc(4rem+env(safe-area-inset-top))] wide:min-w-0 wide:flex-1 wide:px-8 wide:pt-[max(2rem,env(safe-area-inset-top))] wide:pb-[max(2rem,env(safe-area-inset-bottom))] wide:pl-[max(2rem,env(safe-area-inset-left))]"
           >
             <div className="relative w-full wide:h-full">
