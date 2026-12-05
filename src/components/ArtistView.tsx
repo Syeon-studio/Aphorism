@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArtistWorks from "@/components/ArtistWorks";
-import { formatExhibitionLine } from "@/lib/content";
+import { formatExhibitionLine, visibleEducation } from "@/lib/content";
 import type { ArtistContent } from "@/types/content";
 
 type Neighbor = { slug: string; name: string };
@@ -21,6 +21,7 @@ export default function ArtistView({
   next?: Neighbor | null;
   preview?: boolean;
 }) {
+  const education = visibleEducation(artist.education);
   return (
     <>
       {!preview && (
@@ -76,12 +77,12 @@ export default function ArtistView({
               </dl>
             </section>
           )}
-          {artist.education.length > 0 && (
+          {education.length > 0 && (
             <section>
               <h2 className="mb-2 font-bold">학력</h2>
               {/* 학위 · 학교 · 전공을 열로 정렬 (줄마다 같은 위치에서 시작) */}
               <dl className="grid grid-cols-[auto_auto_1fr] gap-x-4 gap-y-1 opacity-80">
-                {artist.education.map((e, i) => (
+                {education.map((e, i) => (
                   <div key={i} className="contents">
                     <dt>{e.degree}</dt>
                     <dd>{e.school}</dd>

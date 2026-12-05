@@ -184,6 +184,17 @@ export function toExhibitions(v: unknown): ExhibitionEntry[] {
     .filter((e) => e.year || e.title || e.venue || e.region);
 }
 
+/**
+ * 처음 시드로 넣은 더미 학력 줄 (scripts/generate-sample.mjs의 EDU와 같은 값).
+ * 작가가 지우지 않고 공개해도 공개 화면에는 나오지 않게 한다. DB 내용은 건드리지 않는다.
+ */
+const SAMPLE_EDUCATION = new Set(["MFA|OO대학교 대학원|회화", "BFA|OO대학교|서양화"]);
+
+/** 공개 화면에 보여줄 학력 (더미 줄 제외). 결과가 비면 학력 영역 자체를 생략한다 */
+export function visibleEducation(entries: EducationEntry[]): EducationEntry[] {
+  return entries.filter((e) => !SAMPLE_EDUCATION.has(`${e.degree}|${e.school}|${e.major}`));
+}
+
 /** 전시 경력 한 줄 출력: 「제목」, 장소, 지역 (빈 항목은 구분자째 생략) */
 export function formatExhibitionLine(e: ExhibitionEntry): string {
   return [e.title && `「${e.title}」`, e.venue, e.region].filter(Boolean).join(", ");
