@@ -85,7 +85,7 @@ public/sample/              더미 이미지 (seed 데이터가 참조. 실제 �
 - `cacheComponents` 때문에 `dynamicParams` 설정 불가. 없는 작가 주소는 200 + 자동 `noindex`로 응답한다(문서상 정상 동작).
 - 포스터는 SVG 코드, `components/Poster/`에 분리, `aria-label` 필수. 최종 시안 v2-64(원본: 프로젝트 파일 `poster/v2-64-*-responsive-2`):
   세로 화면 9:16·가로 화면 16:9 기준 모서리 글자(컨테이너 쿼리로 전환, 크기 cqw·cqh), 가운데 그룹은 모서리 글자와 겹치지 않게 JS로 배율 조정,
-  SVG `<animate>` 모션(11.5초 반복, 동작 줄이기면 3초 장면에서 정지). 세로 화면은 위쪽 글자를 왼쪽 위에 모으고 햄버거는 오른쪽 위, 가로 화면은 포스터 위 메뉴를 가운데 위로(모서리 글자를 피함).
+  SVG `<animate>` 모션(11.5초 반복, 동작 줄이기면 3초 장면에서 정지). 세로 화면은 위쪽 글자를 왼쪽 위에 모으고 햄버거는 오른쪽 위, 가로 화면은 포스터 맨 위에서 메뉴를 숨기고 스크롤을 시작하면 표시. 메뉴 바 배경 = 포스터 배경색 #faf1ec.
 - 이미지: `next/image`, 썸네일(600px)만 목록에서 로드. 모든 작품 이미지 alt = 작품 제목.
 - `prefers-reduced-motion`이면 애니메이션 끔 (globals.css에 전역 처리 있음).
 - 편집·관리 페이지는 `robots: { index: false }` 메타데이터를 건다 (헤더 noindex도 next.config.ts에 있음).

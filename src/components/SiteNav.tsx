@@ -9,17 +9,24 @@ type NavArtist = { slug: string; name: string };
  * 공개 사이트 메뉴: Home / 전시 서문 / 참여작가(+작가명) / Contact
  * - 넓은 화면(데스크톱·태블릿 가로, `wide:`): 상단 고정 바. 참여작가에 마우스·포커스를 두면 작가명 목록
  * - 좁은 화면(모바일·태블릿 세로): 오른쪽 위 햄버거 버튼 → 전체 화면 메뉴
- * hero: 메인 첫 화면(포스터) 위에서는 투명 배경·포스터 글자색(남색), 스크롤하면 흰 배경
+ * hero: 메인 첫 화면(포스터) 위
+ *   - 가로 화면: 맨 위에서는 메뉴를 숨기고, 스크롤을 시작하면 포스터 배경색 바로 나타남
+ *   - 세로 화면: 투명 배경·포스터 글자색(남색), 포스터를 지나면 기본 배경
+ * 바 배경색 = 포스터 배경색(#faf1ec)
  */
 export default function SiteNav({ artists, hero = false }: { artists: NavArtist[]; hero?: boolean }) {
   const [overHero, setOverHero] = useState(hero);
+  const [atTop, setAtTop] = useState(hero);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!hero) return;
-    const update = () => setOverHero(window.scrollY < window.innerHeight - 64);
+    const update = () => {
+      setOverHero(window.scrollY < window.innerHeight - 64);
+      setAtTop(window.scrollY < 8);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -51,22 +58,26 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
     { href: "/#contact", label: "Contact" },
   ];
 
-  const light = overHero; // 포스터 위: 투명 배경, 포스터 글자색
+  const light = overHero; // 포스터 위(세로 화면): 투명 배경, 포스터 글자색
+  // 가로 화면에서 포스터 맨 위: 메뉴 숨김 (보이지 않으니 키보드 포커스도 받지 않게 invisible)
+  const hideOnPoster = hero && atTop ? "landscape:invisible landscape:opacity-0 landscape:-translate-y-full" : "";
 
   return (
     <>
       {/* 넓은 화면: 상단 바 */}
       <header
-        className={`fixed inset-x-0 top-0 z-40 hidden h-14 transition-colors duration-300 wide:block ${
-          light ? "bg-transparent text-[#0a1a96]" : "border-b border-black/10 bg-white/90 text-black backdrop-blur"
+        className={`fixed inset-x-0 top-0 z-40 hidden h-14 transition-[background-color,color,opacity,translate,visibility] duration-300 wide:block ${hideOnPoster} ${
+          light
+            ? "bg-transparent text-[#0a1a96] landscape:border-b landscape:border-black/10 landscape:bg-[#faf1ec]/95 landscape:text-black landscape:backdrop-blur"
+            : "border-b border-black/10 bg-[#faf1ec]/95 text-black backdrop-blur"
         }`}
       >
         <nav
           aria-label="사이트 메뉴"
-          className={`mx-auto flex h-full max-w-6xl items-center px-8 ${light ? "justify-center" : "justify-between"}`}
+          className={`mx-auto flex h-full max-w-6xl items-center px-8 ${light ? "justify-center landscape:justify-between" : "justify-between"}`}
         >
-          {/* 포스터 위: 네 모서리에 포스터 글자가 있어 메뉴만 가운데에 둔다 */}
-          <Link href="/#top" className={`font-bold tracking-tight ${light ? "hidden" : ""}`}>
+          {/* 세로 화면 포스터 위: 모서리에 포스터 글자가 있어 메뉴만 가운데에 둔다 */}
+          <Link href="/#top" className={`font-bold tracking-tight ${light ? "hidden landscape:inline" : ""}`}>
             Overload
           </Link>
           <ul className="flex items-center gap-8 text-sm font-bold">
@@ -108,11 +119,11 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
         aria-label="메뉴 열기"
         aria-expanded={open}
         aria-controls="site-menu"
-        className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors wide:hidden ${
-          // 포스터 위: 세로 화면은 오른쪽 위(포스터 글자가 왼쪽 위에 모여 있음), 가로 화면은 오른쪽 위 모서리 글자를 피해 가운데 위
+        className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] right-[calc(0.75rem+env(safe-area-inset-right))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-[background-color,color,opacity,visibility] wide:hidden ${hideOnPoster} ${
+          // 포스터 위(세로 화면): 포스터 글자가 왼쪽 위에 모여 있어 오른쪽 위 그대로, 반투명
           light
-            ? "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/40 text-[#0a1a96] backdrop-blur landscape:right-auto landscape:left-1/2 landscape:-translate-x-1/2"
-            : "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/90 text-black shadow-md backdrop-blur"
+            ? "bg-white/40 text-[#0a1a96] backdrop-blur landscape:bg-white/90 landscape:text-black landscape:shadow-md"
+            : "bg-white/90 text-black shadow-md backdrop-blur"
         }`}
       >
         <span className="h-0.5 w-5 rounded bg-current" />
