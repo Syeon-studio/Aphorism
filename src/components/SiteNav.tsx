@@ -74,7 +74,7 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
           className="mx-auto flex h-full max-w-6xl items-center justify-between px-8"
         >
           <Link href="/#top" className="font-bold tracking-tight">
-            Overload
+            Over Road : 감정의 풍경
           </Link>
           <ul className="flex items-center gap-8 text-sm font-bold">
             {links.map((l) =>
