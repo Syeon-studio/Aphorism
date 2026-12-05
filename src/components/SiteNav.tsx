@@ -109,8 +109,10 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
         aria-expanded={open}
         aria-controls="site-menu"
         className={`fixed top-[calc(0.75rem+env(safe-area-inset-top))] z-40 flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full transition-colors wide:hidden ${
-          // 포스터 위: 오른쪽 위 모서리 글자와 겹치지 않게 가운데 위
-          light ? "left-1/2 -translate-x-1/2 bg-white/40 text-[#0a1a96] backdrop-blur" : "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/90 text-black shadow-md backdrop-blur"
+          // 포스터 위: 세로 화면은 오른쪽 위(포스터 글자가 왼쪽 위에 모여 있음), 가로 화면은 오른쪽 위 모서리 글자를 피해 가운데 위
+          light
+            ? "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/40 text-[#0a1a96] backdrop-blur landscape:right-auto landscape:left-1/2 landscape:-translate-x-1/2"
+            : "right-[calc(0.75rem+env(safe-area-inset-right))] bg-white/90 text-black shadow-md backdrop-blur"
         }`}
       >
         <span className="h-0.5 w-5 rounded bg-current" />

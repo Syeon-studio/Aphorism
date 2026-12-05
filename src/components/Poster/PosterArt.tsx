@@ -34,12 +34,11 @@ type Corner = {
   text: string;
 };
 
-/** 세로 화면(9:16 기준) */
+/** 세로 화면(9:16 기준). 위쪽 글자는 왼쪽 위 두 줄 */
 const CORNERS_PORTRAIT: Corner[] = [
-  { x: "7.1667%", y: "6.1454%", size: "min(2.75cqw, 2.0625cqh)", text: "아포리즘" },
-  { x: "7.1667%", y: "6.1454%", dy: "1.2182em", size: "min(2.75cqw, 2.0625cqh)", text: "정기전" },
-  { x: "92.8333%", y: "6.1454%", size: "min(2.75cqw, 2.0625cqh)", anchor: "end", text: "Aphorism" },
-  { x: "92.8333%", y: "6.1454%", dy: "1.2182em", size: "min(2.75cqw, 2.0625cqh)", anchor: "end", text: "Annual Exhibition" },
+  // 오른쪽 위는 메뉴 버튼 자리라 위쪽 글자를 왼쪽 위에 모음
+  { x: "7.1667%", y: "6.1454%", size: "min(2.75cqw, 2.0625cqh)", text: "아포리즘 정기전" },
+  { x: "7.1667%", y: "6.1454%", dy: "1.2182em", size: "min(2.75cqw, 2.0625cqh)", text: "Aphorism Annual Exhibition" },
   { x: "7.1667%", y: "94.9843%", dy: "-1.3844em", size: "min(3.75cqw, 2.8125cqh)", spacing: ".02em", text: "2026.12.22 – 12.31" },
   { x: "7.1667%", y: "94.9843%", size: "min(2.8333cqw, 2.125cqh)", spacing: ".04em", text: "역삼1동 복합문화센터 1층" },
   { x: "92.8333%", y: "94.9843%", dy: "-1.2182em", size: "min(2.75cqw, 2.0625cqh)", anchor: "end", text: "도자 · 회화 · 미디어 아트" },
