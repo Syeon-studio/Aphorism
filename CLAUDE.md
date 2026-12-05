@@ -38,7 +38,7 @@ src/app/edit/[token]/       작가 편집 화면 (+ preview/ 임시저장본 미
 src/app/api/edit/[token]/   save(임시저장·완료), upload(이미지) Route Handler
 src/app/admin/[adminToken]/ 관리자 대시보드, artists/[id](관리자 편집·미리보기)
 src/app/api/admin/[adminToken]/  POST {action}(설정·작가 관리), artists/[id]/save·upload(마감 무시)
-src/components/Poster/      포스터 (독립 폴더. 디자인 교체는 이 안에서만)
+src/components/Poster/      포스터 (독립 폴더. PosterArt=그림·모션, shapes.ts=레이어 수치, fonts/=제목 글꼴 서브셋)
 src/components/             SiteNav(공개 사이트 메뉴), ArtistView(작가 화면 본문, 공개·미리보기 공용), ArtistGrid, ExhibitionInfo, ArtistWorks(메이슨리), Lightbox, WorkCredit, Reveal, Footer
 src/components/editor/      Editor(편집 화면), WorkCard(작품 카드·dnd-kit), RowsEditor(학력·전시 경력 줄 입력), ImagePicker, fields
 src/lib/content.ts          작가 콘텐츠 검증(validateContent, 서버·브라우저 공용), 비교·이미지 참조 유틸
@@ -84,7 +84,9 @@ public/sample/              더미 이미지 (seed 데이터가 참조. 실제 �
   `profile_image`(대표 작품 사진 — 메인 목록 정사각형 썸네일·공유 미리보기). 작가 소개·작품 설명은 500자 제한.
   DB에서 읽은 콘텐츠는 `coerceContent()`로 정규화(예전 텍스트 형식이어도 화면이 깨지지 않게).
 - `cacheComponents` 때문에 `dynamicParams` 설정 불가. 없는 작가 주소는 200 + 자동 `noindex`로 응답한다(문서상 정상 동작).
-- 포스터는 SVG 코드, `components/Poster/`에 분리, 3구도(데스크톱/태블릿/모바일), `aria-label` 필수.
+- 포스터는 SVG 코드, `components/Poster/`에 분리, `aria-label` 필수. 최종 시안 v2-64(원본: 프로젝트 파일 `poster/v2-64-*-responsive-2`):
+  5:4 이하 화면은 9:16, 5:4보다 넓은 화면은 16:9 기준 모서리 글자(컨테이너 쿼리 aspect-ratio > 5/4로 전환, 메뉴는 `poster-wide:` variant, 크기 cqw·cqh), 가운데 그룹은 모서리 글자와 겹치지 않게 JS로 배율 조정,
+  SVG `<animate>` 모션(11.5초 반복, 동작 줄이기면 3초 장면에서 정지). 세로 화면은 위쪽 글자를 왼쪽 위에 모으고 햄버거는 오른쪽 위, 가로 화면은 포스터 맨 위에서 메뉴를 숨기고 스크롤을 시작하면 표시. 메뉴 바 배경 = 포스터 배경색 #faf1ec.
 - 이미지: `next/image`, 썸네일(600px)만 목록에서 로드. 모든 작품 이미지 alt = 작품 제목.
 - `prefers-reduced-motion`이면 애니메이션 끔 (globals.css에 전역 처리 있음).
 - 편집·관리 페이지는 `robots: { index: false }` 메타데이터를 건다 (헤더 noindex도 next.config.ts에 있음).
