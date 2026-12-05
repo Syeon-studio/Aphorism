@@ -16,7 +16,7 @@ import {
  * - 화면(첫 화면 section) 전체를 채움. 5:4 이하 화면은 9:16 기준, 5:4보다 넓은 화면은 16:9 기준 모서리 글자 배치(CSS 컨테이너 쿼리로 전환, globals.css).
  * - 가운데 그룹(1200×1600)은 배율 min(폭/1200, 높이/1600)으로 화면 가운데. 모서리 글자와 겹치면 겹치지 않는 가장 큰 배율로 줄임.
  * - 모서리 글자: 위치 = 화면 폭·높이 %, 크기 = 원래 크기 × 같은 배율 (cqw·cqh).
- * - 스크롤 화살표: 가운데 아래. 아래쪽 모서리 글자와 겹치면 그 모서리 글자 크기만 줄임(최소 50%). 가운데 그룹도 화살표를 피함.
+ * - 스크롤 화살표: 가운데 아래. 아래쪽 모서리 글자와 겹치면 그 모서리 글자 크기만 줄임(최소 50%). 가운데 그룹은 화살표를 피하지 않음(겹쳐도 됨).
  * - 모션: SVG animate (11.5초 반복). 동작 줄이기 설정이면 3초 장면(포스터 자리)에서 멈춤, 화면 밖이면 일시정지.
  */
 
@@ -194,11 +194,9 @@ export default function PosterArt({ label }: { label: string }) {
       svg.style.setProperty("--k-br", "1");
       const arrow = arrowRef.current;
       const mark = arrow?.querySelector("svg");
-      let arrowBox: { x: number; y: number; width: number; height: number } | null = null;
       if (arrow && mark) {
         const base = svg.getBoundingClientRect();
         const a = mark.getBoundingClientRect(); // 화살표 그림 (가로 범위)
-        arrowBox = { x: a.left - base.left, y: a.top - base.top, width: a.width, height: a.height };
         const hit = arrow.getBoundingClientRect(); // 누르는 영역 (세로 범위, 여유 포함)
         const gap = Math.max(ARROW_GAP_PX, parseFloat(getComputedStyle(arrow).fontSize) * ARROW_GAP_EM);
         const aLeft = a.left - base.left - gap;
@@ -219,14 +217,9 @@ export default function PosterArt({ label }: { label: string }) {
       }
 
       // 2) 가운데 그룹: 모서리 글자와 겹치지 않는 가장 큰 배율
-      // (화살표도 글자처럼 피함)
+      // (화살표는 피하지 않음: 타원 크기 유지, 화살표가 타원 위에 겹쳐도 됨)
       const texts = [...set.querySelectorAll("text")];
-      const rects: { x: number; y: number; width: number; height: number }[] = texts.map((t) => t.getBBox());
-      // 화살표는 글자보다 여백을 좁게(그룹 단위 10): 위쪽을 (TEXT_GAP - 10) 만큼 깎아 넣음
-      if (arrowBox) {
-        const trim = (TEXT_GAP - 10) * s0;
-        rects.push({ ...arrowBox, y: arrowBox.y + trim, height: Math.max(0, arrowBox.height - trim) });
-      }
+      const rects = texts.map((t) => t.getBBox());
       const ok = (s: number) =>
         rects.every(
           (b) =>
