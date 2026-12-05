@@ -38,7 +38,7 @@ src/app/edit/[token]/       작가 편집 화면 (+ preview/ 임시저장본 미
 src/app/api/edit/[token]/   save(임시저장·완료), upload(이미지) Route Handler
 src/app/admin/[adminToken]/ 관리자 대시보드, artists/[id](관리자 편집·미리보기)
 src/app/api/admin/[adminToken]/  POST {action}(설정·작가 관리), artists/[id]/save·upload(마감 무시)
-src/components/Poster/      포스터 (독립 폴더. PosterArt=그림·모션, shapes.ts=레이어 수치, fonts/=제목 글꼴 서브셋)
+src/components/Poster/      포스터 (독립 폴더. PosterArt=그림·모션, shapes.ts=레이어 수치)
 src/components/             SiteNav(공개 사이트 메뉴), ArtistView(작가 화면 본문, 공개·미리보기 공용), ArtistGrid, ExhibitionInfo, ArtistWorks(메이슨리), Lightbox, WorkCredit, Reveal, Footer
 src/components/editor/      Editor(편집 화면), WorkCard(작품 카드·dnd-kit), RowsEditor(학력·전시 경력 줄 입력), ImagePicker, fields
 src/lib/content.ts          작가 콘텐츠 검증(validateContent, 서버·브라우저 공용), 비교·이미지 참조 유틸
@@ -66,6 +66,8 @@ public/sample/              더미 이미지 (seed 데이터가 참조. 실제 �
 
 ## 디자인·구현 규칙
 
+- 글꼴: 사이트 전체 TT북엔드바탕(눈누 웹폰트 CDN `projectnoonnu/2410-2`, globals.css @font-face, 400=R·700=SB, 파일은 저장소에 두지 않음).
+  포스터 모서리 글자와 LANDSCAPES OF EMOTION만 Noto Sans KR(next/font).
 - 브레이크포인트: 기본 = 모바일(<768), `tablet:`(≥768), `desktop:`(≥1200). Tailwind 기본 sm/md/lg/xl은 꺼져 있다.
 - 모바일 우선. 공개·편집 화면 모두 360px 폭에서 깨지지 않을 것.
 - 메뉴(`SiteNav`, 메인·작가 페이지): `wide:`는 상단 고정 바(참여작가에 작가명 드롭다운), 그 외는 오른쪽 위 햄버거 → 전체 화면 메뉴.
@@ -137,4 +139,4 @@ public/sample/              더미 이미지 (seed 데이터가 참조. 실제 �
 ## 미정 사항
 
 - 최종 포스터 디자인·3구도 시안 / 연락처(이메일·인스타그램) / 수정 마감 일시
-- 작품당 사진 1장으로 충분한지 / 전시 종료 후 아카이브 유지 여부 / 최종 폰트(현재 Noto Sans KR 임시)
+- 작품당 사진 1장으로 충분한지 / 전시 종료 후 아카이브 유지 여부
