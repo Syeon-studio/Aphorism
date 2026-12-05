@@ -16,6 +16,7 @@ import {
  * - 화면(첫 화면 section) 전체를 채움. 5:4 이하 화면은 9:16 기준, 5:4보다 넓은 화면은 16:9 기준 모서리 글자 배치(CSS 컨테이너 쿼리로 전환, globals.css).
  * - 가운데 그룹(1200×1600)은 배율 min(폭/1200, 높이/1600)으로 화면 가운데. 모서리 글자와 겹치면 겹치지 않는 가장 큰 배율로 줄임.
  * - 모서리 글자: 위치 = 화면 폭·높이 %, 크기 = 원래 크기 × 같은 배율 (cqw·cqh).
+ * - 스크롤 화살표: 가운데 아래. 아래쪽 모서리 글자와 겹치면 그 모서리 글자 크기만 줄임(최소 50%). 가운데 그룹은 화살표를 피하지 않음(겹쳐도 됨).
  * - 모션: SVG animate (11.5초 반복). 동작 줄이기 설정이면 3초 장면(포스터 자리)에서 멈춤, 화면 밖이면 일시정지.
  */
 
@@ -57,25 +58,48 @@ const CORNERS_LANDSCAPE: Corner[] = [
   { x: "96.9062%", y: "93.325%", size: "min(4cqw, 3cqh)", anchor: "end", text: "CERAMICS · PAINTING · MEDIA ART" },
 ];
 
+type CornerKey = "tl" | "tr" | "bl" | "br";
+const cornerOf = (c: Corner): CornerKey =>
+  `${parseFloat(c.y) > 50 ? "b" : "t"}${c.anchor === "end" ? "r" : "l"}` as CornerKey;
+
+/**
+ * 모서리 글자. 모서리마다 <g data-corner>로 묶고, 글자 크기에 --k-{모서리} 배율을 곱한다
+ * (아래쪽 글자가 스크롤 화살표와 겹치면 JS가 그 모서리만 줄임).
+ */
 function Corners({ items, className }: { items: Corner[]; className: string }) {
+  const keys: CornerKey[] = ["tl", "tr", "bl", "br"];
   return (
     <g className={className} data-corners="">
-      {items.map((c) => (
-        <text
-          key={c.text}
-          x={c.x}
-          y={c.y}
-          dy={c.dy}
-          textAnchor={c.anchor}
-          letterSpacing={c.spacing}
-          style={{ fontSize: c.size }}
-        >
-          {c.text}
-        </text>
-      ))}
+      {keys.map((k) => {
+        const list = items.filter((c) => cornerOf(c) === k);
+        if (!list.length) return null;
+        return (
+          <g key={k} data-corner={k}>
+            {list.map((c) => (
+              <text
+                key={c.text}
+                x={c.x}
+                y={c.y}
+                dy={c.dy}
+                textAnchor={c.anchor}
+                letterSpacing={c.spacing}
+                style={{ fontSize: `calc(${c.size} * var(--k-${k}, 1))` }}
+              >
+                {c.text}
+              </text>
+            ))}
+          </g>
+        );
+      })}
     </g>
   );
 }
+
+/** 스크롤 화살표와 아래쪽 모서리 글자 사이 최소 여백: px와 (화살표 글자 크기 × em) 중 큰 쪽 */
+const ARROW_GAP_PX = 12;
+const ARROW_GAP_EM = 1;
+/** 글자를 줄이는 최소 배율 */
+const MIN_TEXT_SCALE = 0.5;
 
 /** 안쪽 흰 그림자 (offset = 퍼짐 × 0.875) */
 function InnerShadow({ dir, blur }: Layer["shadow"]) {
@@ -146,6 +170,7 @@ function hitsOutline(r: { x1: number; x2: number; y1: number; y2: number }) {
 export default function PosterArt({ label }: { label: string }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const boxRef = useRef<SVGSVGElement>(null);
+  const arrowRef = useRef<HTMLAnchorElement>(null);
 
   // 가운데 그룹 크기: 모서리 글자와 겹치지 않는 가장 큰 배율
   useEffect(() => {
@@ -159,9 +184,41 @@ export default function PosterArt({ label }: { label: string }) {
       if (!W || !H) return;
       const s0 = Math.min(W / 1200, H / 1600);
       // 지금 보이는 모서리 글자(세로/가로 중 하나)만
-      const texts = [...svg.querySelectorAll<SVGGElement>("[data-corners]")]
-        .filter((g) => getComputedStyle(g).display !== "none")
-        .flatMap((g) => [...g.querySelectorAll("text")]);
+      const set = [...svg.querySelectorAll<SVGGElement>("[data-corners]")].find(
+        (g) => getComputedStyle(g).display !== "none",
+      );
+      if (!set) return;
+
+      // 1) 아래쪽 모서리 글자가 스크롤 화살표와 겹치면 그 모서리 글자만 줄임
+      svg.style.setProperty("--k-bl", "1");
+      svg.style.setProperty("--k-br", "1");
+      const arrow = arrowRef.current;
+      const mark = arrow?.querySelector("svg");
+      if (arrow && mark) {
+        const base = svg.getBoundingClientRect();
+        const a = mark.getBoundingClientRect(); // 화살표 그림 (가로 범위)
+        const hit = arrow.getBoundingClientRect(); // 누르는 영역 (세로 범위, 여유 포함)
+        const gap = Math.max(ARROW_GAP_PX, parseFloat(getComputedStyle(arrow).fontSize) * ARROW_GAP_EM);
+        const aLeft = a.left - base.left - gap;
+        const aRight = a.right - base.left + gap;
+        const aTop = hit.top - base.top;
+        const aBottom = hit.bottom - base.top;
+        for (const k of ["bl", "br"] as const) {
+          const g = set.querySelector<SVGGElement>(`[data-corner="${k}"]`);
+          if (!g) continue;
+          const b = g.getBBox();
+          if (!b.width || b.y > aBottom || b.y + b.height < aTop) continue;
+          // 왼쪽 글자는 왼쪽 끝, 오른쪽 글자는 오른쪽 끝이 고정이라 폭이 배율에 비례해 줄어듦
+          const room = k === "bl" ? aLeft - b.x : b.x + b.width - aRight;
+          if (room < b.width) {
+            svg.style.setProperty(`--k-${k}`, String(Math.max(MIN_TEXT_SCALE, room / b.width)));
+          }
+        }
+      }
+
+      // 2) 가운데 그룹: 모서리 글자와 겹치지 않는 가장 큰 배율
+      // (화살표는 피하지 않음: 타원 크기 유지, 화살표가 타원 위에 겹쳐도 됨)
+      const texts = [...set.querySelectorAll("text")];
       const rects = texts.map((t) => t.getBBox());
       const ok = (s: number) =>
         rects.every(
@@ -227,6 +284,7 @@ export default function PosterArt({ label }: { label: string }) {
   }, []);
 
   return (
+    <>
     <svg ref={svgRef} className="poster-art absolute inset-0 block h-full w-full" role="img" aria-label={label}>
       <defs>
         {/* 바탕 타원: 파랑 → 연보라 → 연노랑 → 연한 주황 → 연보라 → 파랑 */}
@@ -388,5 +446,13 @@ export default function PosterArt({ label }: { label: string }) {
         <Corners items={CORNERS_LANDSCAPE} className="poster-landscape" />
       </g>
     </svg>
+
+    {/* 스크롤 화살표: 화면 가운데 아래, 아래쪽 모서리 글자 마지막 줄에 맞춤 (위치·크기는 globals.css .poster-arrow) */}
+    <a ref={arrowRef} href="#intro" aria-label="아래로 스크롤" className="poster-arrow">
+      <svg viewBox="0 0 12 32" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+        <path d="M6 0V31M1 25.5L6 31L11 25.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </a>
+    </>
   );
 }
