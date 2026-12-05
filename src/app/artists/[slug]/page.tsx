@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ArtistView from "@/components/ArtistView";
+import Reveal from "@/components/Reveal";
 import SiteNav from "@/components/SiteNav";
 import { getAdjacentArtists, getArtist, getArtists } from "@/lib/data";
 
@@ -57,5 +58,9 @@ async function ArtistBody({ params }: Pick<PageProps<"/artists/[slug]">, "params
   const artist = await getArtist(slug);
   if (!artist) notFound();
   const { prev, next } = await getAdjacentArtists(slug);
-  return <ArtistView artist={artist} prev={prev} next={next} />;
+  return (
+    <Reveal>
+      <ArtistView artist={artist} prev={prev} next={next} />
+    </Reveal>
+  );
 }
