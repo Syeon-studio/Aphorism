@@ -145,14 +145,14 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
             ✕
           </button>
           <nav aria-label="사이트 메뉴" className="mt-14">
-            <ul className="grid gap-6 text-xl font-bold">
+            <ul className="grid gap-6 text-[25px] font-bold">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={() => setOpen(false)}>
                     {l.label}
                   </Link>
                   {l.artists && (
-                    <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-base font-normal opacity-70">
+                    <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,max-content))] gap-x-4 gap-y-2 text-base font-normal opacity-70">
                       {artists.map((a) => (
                         <li key={a.slug}>
                           <Link href={`/artists/${a.slug}`} onClick={() => setOpen(false)} className="underline-offset-4 hover:underline">
