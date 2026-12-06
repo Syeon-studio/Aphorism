@@ -5,6 +5,7 @@ import ArtistView from "@/components/ArtistView";
 import Reveal from "@/components/Reveal";
 import SiteNav from "@/components/SiteNav";
 import { getAdjacentArtists, getArtist, getArtists } from "@/lib/data";
+import { OG_IMAGE } from "@/lib/site";
 
 export async function generateStaticParams() {
   const artists = await getArtists();
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: PageProps<"/artists/[slug]">)
     openGraph: {
       title: artist.name,
       description,
-      // 작가 페이지 공유 미리보기는 대표 작품 사진 (기획서 5장)
-      images: artist.profile_image ? [{ url: artist.profile_image, alt: artist.name }] : undefined,
+      // 작가 페이지 공유 미리보기는 대표 작품 사진 (기획서 5장). 없으면 전시 포스터
+      images: [artist.profile_image ? { url: artist.profile_image, alt: artist.name } : OG_IMAGE],
     },
   };
 }

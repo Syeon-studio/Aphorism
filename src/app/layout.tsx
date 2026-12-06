@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { getSettings } from "@/lib/data";
 import { COPYRIGHT_HOLDER } from "@/lib/exhibition";
 import { formatPeriod } from "@/lib/format";
-import { getSiteUrl } from "@/lib/site";
+import { getSiteUrl, OG_IMAGE } from "@/lib/site";
 import "./globals.css";
 
 // TODO(5단계): 최종 디자인에 맞춰 폰트 확정
@@ -30,8 +30,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: title,
       title,
       description,
-      // TODO(5단계): public/og.png (1200×630) 추가
+      images: [OG_IMAGE],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
