@@ -342,20 +342,21 @@ function SettingsForm({ settings, disabled, call }: { settings: Settings; disabl
     ...settings,
     closed_text: settings.closed_dates.join(", "),
     opening_local: toKstLocalInput(settings.opening_at),
+    no_opening: !settings.opening_at,
     deadline_local: toKstLocalInput(settings.edit_deadline),
   });
   const set = (patch: Partial<typeof s>) => setS((v) => ({ ...v, ...patch }));
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const { closed_text, opening_local, deadline_local, ...rest } = s;
+    const { closed_text, opening_local, no_opening, deadline_local, ...rest } = s;
     call(
       {
         action: "settings.save",
         settings: {
           ...rest,
           closed_dates: closed_text.split(/[,\s]+/).filter(Boolean),
-          opening_at: fromKstLocalInput(opening_local),
+          opening_at: no_opening ? null : fromKstLocalInput(opening_local),
           edit_deadline: fromKstLocalInput(deadline_local),
         },
       },
@@ -389,9 +390,18 @@ function SettingsForm({ settings, disabled, call }: { settings: Settings; disabl
           <div className="tablet:col-span-2">{field("전시명", "exhibition_title", { required: true, maxLength: 100 })}</div>
           {field("시작일", "period_start", { type: "date", required: true })}
           {field("종료일", "period_end", { type: "date", required: true })}
-          {field("오프닝 일시", "opening_local", { type: "datetime-local" })}
+          <div className="grid gap-1">
+            {field("오프닝 일시", "opening_local", { type: "datetime-local", disabled: s.no_opening, required: !s.no_opening })}
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={s.no_opening} onChange={(e) => set({ no_opening: e.target.checked })} />
+              오프닝 없음 (공개 사이트에 오프닝 줄을 표시하지 않음)
+            </label>
+          </div>
           {field("휴관일 (YYYY-MM-DD, 쉼표로 구분)", "closed_text", { placeholder: "2026-12-25" })}
-          <div className="tablet:col-span-2">{field("운영시간", "hours", { maxLength: 300 })}</div>
+          <label className="text-sm font-bold tablet:col-span-2">
+            운영시간 (줄바꿈하면 공개 사이트에도 줄이 바뀝니다)
+            <textarea className={`${input} leading-relaxed`} rows={3} value={s.hours} onChange={(e) => set({ hours: e.target.value })} maxLength={300} />
+          </label>
           {field("장소", "venue", { required: true, maxLength: 100 })}
           {field("주소", "address", { required: true, maxLength: 100 })}
           <div className="tablet:col-span-2">{field("지도 링크", "map_url", { type: "url", placeholder: "https://" })}</div>

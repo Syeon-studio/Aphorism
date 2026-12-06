@@ -11,7 +11,7 @@ export default function ExhibitionInfo({ settings: e }: { settings: Settings }) 
     [
       ["기간", formatPeriod(e)],
       ["오프닝", formatDateTime(e.opening_at)],
-      ["운영시간", e.hours],
+      ["운영시간", e.hours && <span className="whitespace-pre-line">{e.hours}</span>],
       ["휴관", formatClosed(e)],
       ["입장료", e.admission],
     ] as [string, ReactNode][]
