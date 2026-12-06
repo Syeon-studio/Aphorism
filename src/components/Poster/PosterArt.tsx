@@ -338,12 +338,15 @@ export default function PosterArt({ label }: { label: string }) {
         <mask id={`${ID}-baseFade`} maskUnits="userSpaceOnUse" x="-300" y="0" width="1800" height="1600">
           <rect x="-57.7" width="1315.4" height="1600" fill={ref("baseFadeG")} />
         </mask>
-        {/* 꼭지점 바깥(평평한 변)에 생기는 그림자 잘라냄 */}
+        {/* 꼭지점 바깥(평평한 변)에 생기는 그림자 잘라냄.
+            세로도 각 그룹 그림자가 보이는 범위로 제한: 레이어 안쪽(큰 사각형)이 타원 밖 배경까지 이어져 있으면
+            일부 휴대폰(안드로이드 GPU)에서 흐림 계산의 미세한 잔여값이 타원 아래·위에 옅은 네모로 보인다.
+            위 그룹 호는 가장 낮아도 860, 아래 그룹 호는 가장 높아도 910이라 그림자는 이 범위 안에서 끝난다. */}
         <clipPath id={`${ID}-cxU`}>
-          <rect x="20" y="0" width="1160" height="1600" />
+          <rect x="20" y="0" width="1160" height="1250" />
         </clipPath>
         <clipPath id={`${ID}-cxD`}>
-          <rect x="20" y="0" width="1160" height="1600" />
+          <rect x="20" y="550" width="1160" height="1050" />
         </clipPath>
         {/* 바깥 그림자가 꼭지점 쪽에서 서서히 사라지게 */}
         <linearGradient id={`${ID}-fadeUG`} gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="1170" y2="0">
