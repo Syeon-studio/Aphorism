@@ -16,7 +16,7 @@
 
 - Next.js 16 (App Router, `cacheComponents` + `partialPrefetching`) + TypeScript + Tailwind CSS v4
 - 2단계부터: Supabase (Postgres + Storage, Auth·RLS 미사용), dnd-kit, browser-image-compression
-- 배포: Vercel. 도메인 미정 → URL은 항상 `getSiteUrl()`(`src/lib/site.ts`)로 만든다. 하드코딩 금지.
+- 배포: Vercel. 주소는 환경변수 `SITE_URL` → URL은 항상 `getSiteUrl()`(`src/lib/site.ts`)로 만든다. 하드코딩 금지.
 - Next.js 16은 학습 데이터와 API가 다를 수 있다. 코드 쓰기 전에 `node_modules/next/dist/docs/`의 해당 문서를 확인한다.
 
 ## 명령어
