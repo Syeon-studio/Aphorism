@@ -145,7 +145,7 @@ export default function SiteNav({ artists, hero = false }: { artists: NavArtist[
             ✕
           </button>
           <nav aria-label="사이트 메뉴" className="mt-14">
-            <ul className="grid gap-6 text-3xl font-bold">
+            <ul className="grid gap-6 text-xl font-bold">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={() => setOpen(false)}>
