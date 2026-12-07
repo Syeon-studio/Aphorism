@@ -15,7 +15,7 @@ export default function WorkCredit({
       <p className="italic">{title}</p>
       {details && <p>{details}</p>}
       {etc && <p>{etc}</p>}
-      {photo && <p className="text-sm opacity-70">{photo}</p>}
+      {photo && <p className="opacity-70">{photo}</p>}
     </div>
   );
 }
