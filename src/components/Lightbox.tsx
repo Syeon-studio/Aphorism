@@ -5,6 +5,11 @@ import { useCallback, useEffect, useRef } from "react";
 import WorkCredit from "@/components/WorkCredit";
 import type { Work } from "@/types/content";
 
+/** 목록 썸네일과 같은 sizes → 브라우저가 같은 주소를 골라 캐시에서 바로 보여 준다 */
+export const THUMB_SIZES = "(min-width: 1200px) 360px, (min-width: 768px) 33vw, 50vw";
+const FULL_SIZES = "(min-width: 1200px) calc(100vw - 424px), 100vw";
+const ratio = (w: Work) => (w.width > 0 && w.height > 0 ? w.width / w.height : 1);
+
 /**
  * 작품 라이트박스 (기획서 2-3).
  * - 모바일·태블릿 세로: 사진(가로 폭 맞춤) → 가운데 캡션 → ← → → 작품 설명 (세로 스크롤)
@@ -130,16 +135,49 @@ export default function Lightbox({
             className="flex justify-center px-4 pt-[calc(4rem+env(safe-area-inset-top))] wide:min-w-0 wide:flex-1 wide:px-8 wide:pt-[max(2rem,env(safe-area-inset-top))] wide:pb-[max(2rem,env(safe-area-inset-bottom))] wide:pl-[max(2rem,env(safe-area-inset-left))]"
           >
             <div className="relative w-full wide:h-full">
-              <Image
-                key={work.id}
-                src={work.image_full}
-                alt={work.title}
-                width={work.width}
-                height={work.height}
-                sizes="(min-width: 1200px) calc(100vw - 424px), 100vw"
-                className="mx-auto h-auto max-h-[70svh] w-auto max-w-full object-contain wide:absolute wide:inset-0 wide:h-full wide:max-h-none wide:w-full"
-              />
+              {/* 사진 크기만큼 자리를 먼저 잡아 둔다 (로딩 중에 글자가 위아래로 튀지 않게) */}
+              <div
+                style={{ "--ar": ratio(work) } as React.CSSProperties}
+                className="relative mx-auto aspect-(--ar) max-h-[70svh] w-[min(100%,calc(70svh*var(--ar)))] wide:absolute wide:inset-0 wide:aspect-auto wide:max-h-none wide:w-full"
+              >
+                {/* 목록에서 이미 받은 썸네일을 먼저 보여 주고, 큰 사진이 오면 그 위에 덮는다 */}
+                <Image
+                  key={`${work.id}-thumb`}
+                  src={work.image_thumb}
+                  alt=""
+                  aria-hidden
+                  fill
+                  loading="eager"
+                  sizes={THUMB_SIZES}
+                  className="object-contain"
+                />
+                <Image
+                  key={work.id}
+                  src={work.image_full}
+                  alt={work.title}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes={FULL_SIZES}
+                  className="object-contain"
+                />
+              </div>
             </div>
+            {/* 앞뒤 작품의 큰 사진을 미리 받아 둔다 */}
+            {count > 1 &&
+              [works[(index! + 1) % count], works[(index! - 1 + count) % count]].map((w) => (
+                <Image
+                  key={`pre-${w.id}`}
+                  src={w.image_full}
+                  alt=""
+                  aria-hidden
+                  width={w.width || 1}
+                  height={w.height || 1}
+                  loading="eager"
+                  sizes={FULL_SIZES}
+                  className="hidden"
+                />
+              ))}
           </div>
 
           {/* 텍스트 영역 */}
