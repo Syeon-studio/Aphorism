@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Lightbox from "@/components/Lightbox";
+import Lightbox, { THUMB_SIZES } from "@/components/Lightbox";
 import { placeMasonry, ROW_UNITS_PER_COLUMN } from "@/lib/masonry";
 import type { Work } from "@/types/content";
 
@@ -78,7 +78,7 @@ function Masonry({
                 alt={work.title}
                 width={work.width}
                 height={work.height}
-                sizes="(min-width: 1200px) 360px, (min-width: 768px) 33vw, 50vw"
+                sizes={THUMB_SIZES}
                 className="h-full w-full object-contain transition-opacity group-hover:opacity-85"
               />
             </button>
