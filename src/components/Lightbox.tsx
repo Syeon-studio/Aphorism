@@ -150,7 +150,7 @@ export default function Lightbox({
             >
               <WorkCredit
                 work={work}
-                className="space-y-1 text-center leading-relaxed wide:text-left [&>p:first-child]:text-lg"
+                className="space-y-1 text-center text-[11px] leading-relaxed wide:text-left [&>p:first-child]:text-lg"
               />
               {work.description && (
                 <p className="mx-auto mt-6 max-w-prose text-sm leading-loose whitespace-pre-line opacity-85">

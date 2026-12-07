@@ -20,7 +20,7 @@ export default async function Home() {
             <h2 id="intro-title" className="text-xl font-bold">
               전시 서문
             </h2>
-            <p className="mt-6 text-lg leading-loose whitespace-pre-line">{settings.intro_text}</p>
+            <p className="mt-6 leading-loose whitespace-pre-line">{settings.intro_text}</p>
           </Reveal>
         </section>
 
