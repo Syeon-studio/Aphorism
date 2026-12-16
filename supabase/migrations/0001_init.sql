@@ -22,6 +22,7 @@ create table if not exists public.settings (
   opening_at       timestamptz,
   admission        text        not null default '무료',
   contact_email    text        not null default '',
+  contact_phone    text        not null default '',  -- 0003에서 추가
   instagram        text        not null default '',
   intro_text       text        not null default '',
   edit_deadline    timestamptz,

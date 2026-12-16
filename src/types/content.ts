@@ -69,6 +69,8 @@ export type Settings = {
   opening_at: string | null;
   admission: string;
   contact_email: string;
+  /** 문의 전화번호. 예: "010-1234-5678" (0003 마이그레이션 전 DB에는 없을 수 있음) */
+  contact_phone: string;
   instagram: string;
   intro_text: string;
   edit_deadline: string | null;

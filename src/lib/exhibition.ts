@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS: Omit<Settings, "intro_text"> = {
   admission: "무료",
   // TODO: 연락처 확정 후 입력 (기획서 미정 사항)
   contact_email: "",
+  contact_phone: "",
   instagram: "",
   // TODO: 수정 마감 확정 후 입력 (예: 2026-12-21T18:00:00+09:00)
   edit_deadline: null,

@@ -407,6 +407,7 @@ function SettingsForm({ settings, disabled, call }: { settings: Settings; disabl
           <div className="tablet:col-span-2">{field("지도 링크", "map_url", { type: "url", placeholder: "https://" })}</div>
           {field("입장료", "admission", { maxLength: 100 })}
           {field("문의 이메일", "contact_email", { type: "email" })}
+          {field("문의 전화번호", "contact_phone", { type: "tel", placeholder: "010-1234-5678", maxLength: 30 })}
           {field("인스타그램 아이디", "instagram", { placeholder: "aphorism (@ 없이)" })}
         </fieldset>
 

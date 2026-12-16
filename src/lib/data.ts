@@ -33,14 +33,13 @@ export async function getSettings(): Promise<Settings> {
 
   const { data, error } = await db
     .from("settings")
-    .select(
-      "exhibition_title, period_start, period_end, venue, address, map_url, hours, closed_dates, opening_at, admission, contact_email, instagram, intro_text, edit_deadline",
-    )
+    // "*": 0003(contact_phone) 실행 전 DB에서도 조회가 실패하지 않게. 설정 행에는 비밀값이 없다.
+    .select("*")
     .eq("id", 1)
     .maybeSingle();
   if (error) throw new Error(`settings 조회 실패: ${error.message}`);
   // 행이 아직 없으면 기본값으로 표시 (seed.sql 실행 전)
-  return data ?? { ...DEFAULT_SETTINGS, intro_text: "" };
+  return data ? { contact_phone: "", ...data } : { ...DEFAULT_SETTINGS, intro_text: "" };
 }
 
 /* ------------------------------------------------------------------ artists */

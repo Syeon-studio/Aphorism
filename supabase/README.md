@@ -13,6 +13,7 @@
 
 1. `supabase/migrations/0001_init.sql` — settings·artists 테이블, RLS(외부 차단), images 버킷
    - 2026-11-27 이전에 0001을 실행했다면 `0002_grant_service_role.sql`도 실행
+   - 2026-12-16 이전에 0001을 실행했다면 `0003_contact_phone.sql`도 실행 (Contact 전화번호 칸. 기존 데이터는 그대로)
 2. `supabase/seed.sql` — 전시 설정 1행 + 작가 8명 더미 데이터 (작가별 편집 토큰은 DB가 랜덤 생성)
 
 둘 다 여러 번 실행해도 안전하다. seed는 **작가 내용과 전시 서문을 더미로 되돌린다**(편집 토큰·연락처·마감 등은 유지).
