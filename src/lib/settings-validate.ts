@@ -35,6 +35,7 @@ export function validateSettings(input: unknown): { ok: true; settings: Settings
     hours: str(src.hours),
     admission: str(src.admission),
     contact_email: str(src.contact_email),
+    contact_phone: str(src.contact_phone),
     instagram: str(src.instagram).replace(/^@/, ""),
     intro_text: str(src.intro_text),
   };
@@ -51,6 +52,7 @@ export function validateSettings(input: unknown): { ok: true; settings: Settings
     ["운영시간", s.hours, MAX.long],
     ["입장료", s.admission, MAX.short],
     ["이메일", s.contact_email, MAX.short],
+    ["전화번호", s.contact_phone, 30],
     ["인스타그램", s.instagram, MAX.short],
     ["지도 링크", s.map_url, 1000],
     ["서문", s.intro_text, MAX.intro],
@@ -59,6 +61,8 @@ export function validateSettings(input: unknown): { ok: true; settings: Settings
   }
   if (s.map_url && !/^https:\/\/\S+$/i.test(s.map_url)) errors.push("지도 링크는 https://로 시작해야 합니다.");
   if (s.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contact_email)) errors.push("이메일 형식을 확인해주세요.");
+  if (s.contact_phone && !/^\+?[0-9][0-9\s()-]*[0-9]$/.test(s.contact_phone))
+    errors.push("전화번호는 숫자와 - ( ) + 만 쓸 수 있습니다. 예: 010-1234-5678");
   if (s.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(s.instagram)) errors.push("인스타그램 아이디는 영문·숫자·._만 가능합니다.");
 
   const rawClosed = Array.isArray(src.closed_dates) ? src.closed_dates : [];

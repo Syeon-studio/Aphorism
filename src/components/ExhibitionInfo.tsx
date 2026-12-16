@@ -5,7 +5,8 @@ import type { Settings } from "@/types/content";
 /** 전시 정보 · Contact */
 export default function ExhibitionInfo({ settings: e }: { settings: Settings }) {
   const instagramHandle = e.instagram.trim().replace(/^@/, "");
-  const hasContact = Boolean(e.contact_email || instagramHandle);
+  const phone = e.contact_phone?.trim() ?? "";
+  const hasContact = Boolean(e.contact_email || phone || instagramHandle);
 
   const rows: [string, ReactNode][] = (
     [
@@ -62,6 +63,16 @@ export default function ExhibitionInfo({ settings: e }: { settings: Settings }) 
                 <dd>
                   <a href={`mailto:${e.contact_email}`} className="underline underline-offset-4">
                     {e.contact_email}
+                  </a>
+                </dd>
+              </>
+            )}
+            {phone && (
+              <>
+                <dt className="opacity-60">전화</dt>
+                <dd>
+                  <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className="underline underline-offset-4">
+                    {phone}
                   </a>
                 </dd>
               </>

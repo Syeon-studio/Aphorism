@@ -98,13 +98,12 @@ export async function getArtistById(id: string): Promise<EditableArtist | null> 
 export async function getSettingsFresh(): Promise<Settings> {
   const { data, error } = await db()
     .from("settings")
-    .select(
-      "exhibition_title, period_start, period_end, venue, address, map_url, hours, closed_dates, opening_at, admission, contact_email, instagram, intro_text, edit_deadline",
-    )
+    // "*": 0003(contact_phone) 실행 전 DB에서도 조회가 실패하지 않게. 설정 행에는 비밀값이 없다.
+    .select("*")
     .eq("id", 1)
     .maybeSingle();
   if (error) throw new Error(`설정 조회 실패: ${error.message}`);
-  return (data as Settings | null) ?? { ...DEFAULT_SETTINGS, intro_text: "" };
+  return data ? ({ contact_phone: "", ...data } as Settings) : { ...DEFAULT_SETTINGS, intro_text: "" };
 }
 
 export async function saveSettings(s: Settings) {
@@ -113,6 +112,9 @@ export async function saveSettings(s: Settings) {
     .update({ ...s, updated_at: new Date().toISOString() })
     .eq("id", 1)
     .select("id");
+  if (error?.message.includes("contact_phone")) {
+    throw new Error("설정 저장 실패: Supabase SQL Editor에서 supabase/migrations/0003_contact_phone.sql을 먼저 실행해주세요.");
+  }
   if (error) throw new Error(`설정 저장 실패: ${error.message}`);
   if (!data?.length) {
     const { error: insErr } = await db().from("settings").insert({ id: 1, ...s });
