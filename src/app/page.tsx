@@ -1,4 +1,5 @@
 import ArtistGrid from "@/components/ArtistGrid";
+import CleanHashLinks from "@/components/CleanHashLinks";
 import ExhibitionInfo from "@/components/ExhibitionInfo";
 import Poster from "@/components/Poster";
 import Reveal from "@/components/Reveal";
@@ -13,6 +14,7 @@ export default async function Home() {
       <SiteNav hero artists={artists.map((a) => ({ slug: a.slug, name: a.name }))} />
       <h1 className="sr-only">{settings.exhibition_title}</h1>
       <Poster />
+      <CleanHashLinks />
 
       <div className="mx-auto w-full max-w-6xl px-4 tablet:px-8">
         <section id="intro" aria-labelledby="intro-title" className="scroll-mt-14 py-20 tablet:py-28">
